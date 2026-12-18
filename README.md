@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Web Development 
 
 Two responsive front-end projects built with **HTML5, CSS3 and vanilla JavaScript**.
@@ -41,3 +42,7 @@ Features:
 
  
 
+=======
+# Web-Development
+A collection of web applications, including an Expense Tracker and Task Management App, built using HTML, CSS and JavaScript.
+>>>>>>> 94ad028c3863cff6c0676ceaa9f085a680029b2e
