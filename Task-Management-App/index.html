@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✓</span> TaskFlow</a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-link active" data-filter="all"><span>▦</span> All tasks <span class="nav-count" id="allCount">0</span></button>
+        <button class="nav-link" data-filter="pending"><span>◷</span> Pending</button>
+        <button class="nav-link" data-filter="completed"><span>✓</span> Completed</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h1>My tasks</h1></div>
+        <div class="date-chip" id="todayDate"></div>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card"><span class="stat-icon purple">▦</span><div><p>Total tasks</p><strong id="totalStat">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Pending</p><strong id="pendingStat">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Completed</p><strong id="completedStat">0</strong></div></article>
+      </section>
+
+      <section class="task-panel">
+        <div class="section-heading">
+          <div><h2 id="listTitle">All tasks</h2><p class="muted">Plan your day and get things done.</p></div>
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..."></div>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" type="text" placeholder="What do you need to do?" maxlength="90" required>
+          <select id="taskPriority" aria-label="Priority">
+            <option value="Low">Low priority</option>
+            <option value="Medium" selected>Medium priority</option>
+            <option value="High">High priority</option>
+          </select>
+          <input id="taskDue" type="date" aria-label="Due date">
+          <button class="primary-btn" type="submit" id="submitBtn">+ Add task</button>
+          <button class="cancel-btn hidden" type="button" id="cancelEdit">Cancel</button>
+        </form>
+
+        <div class="list-toolbar"><span id="taskCountLabel">0 tasks</span><span class="muted">Select a task to mark it done</span></div>
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-icon">✦</div><h3>No tasks here</h3><p>Add a task above and it will appear here.</p></div>
+      </section>
+      
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
